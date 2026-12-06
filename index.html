@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ec">
+  <meta name="description" content="Toronto Running Club — social running in midtown Toronto since 1995. All paces welcome.">
+  <title>Toronto Running Club — Find your pace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f4f2ec;--ink:#171916;--muted:#686c64;--line:#d8d8cf;--orange:#f05a28;--green:#dce8d8;--white:#fffefa;--mono:"DM Mono",monospace;--sans:"DM Sans",sans-serif;--display:"Space Grotesk",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    .topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:15px;font-weight:700;letter-spacing:-.04em}
+    .mark{width:34px;height:34px;background:var(--orange);border-radius:50%;display:grid;place-items:center;color:white;font-size:17px}
+    nav{display:flex;gap:30px;align-items:center;font-size:13px;font-weight:600}nav a{color:#4f534c}nav a:hover{color:var(--orange)}
+    .nav-cta{background:var(--ink);color:white;padding:12px 17px;border-radius:3px}
+    .hero{padding:84px 0 76px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+    .eyebrow,.kicker{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+    h1{font:700 clamp(54px,7.7vw,100px)/.93 var(--display);letter-spacing:-.085em;margin:22px 0 26px;max-width:700px}
+    h1 span{color:var(--orange)}
+    .hero-copy{font-size:17px;line-height:1.65;color:#555a52;max-width:480px}
+    .actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+    .button{display:inline-flex;align-items:center;gap:12px;padding:15px 19px;background:var(--orange);color:white;font-weight:700;font-size:13px;border-radius:3px;transition:transform .2s,background .2s}
+    .button:hover{transform:translateY(-2px);background:#d94b1e}.button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}.button.secondary:hover{background:var(--white)}
+    .hero-art{min-height:390px;background:var(--green);position:relative;overflow:hidden;border-radius:3px;display:flex;align-items:flex-end;padding:26px}
+    .hero-art:before{content:"";position:absolute;width:390px;height:390px;border:1px solid #a7b7a1;border-radius:50%;top:-90px;right:-90px;box-shadow:0 0 0 28px rgba(255,255,255,.13),0 0 0 58px rgba(255,255,255,.12),0 0 0 90px rgba(255,255,255,.1)}
+    .route{position:absolute;inset:0;width:100%;height:100%}.art-label{position:relative;z-index:1;background:var(--paper);padding:15px 18px;font:500 11px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .stat{padding:22px 28px 22px 0;border-right:1px solid var(--line)}.stat:not(:first-child){padding-left:28px}.stat:last-child{border:0}
+    .stat strong{font:600 27px var(--display);letter-spacing:-.05em;display:block}.stat span{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+    section{padding:94px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+    h2{font:600 clamp(36px,5vw,56px)/1 var(--display);letter-spacing:-.07em;margin:12px 0 0}.section-intro{max-width:390px;color:var(--muted);font-size:14px;line-height:1.7}
+    .schedule{background:var(--ink);color:var(--paper);padding:82px 0}.schedule .kicker{color:#ff8a61}.schedule .section-intro{color:#b7bbb2}
+    .run-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .run-card{border:1px solid #41453f;padding:26px;min-height:235px;display:flex;flex-direction:column;justify-content:space-between;transition:background .2s}
+    .run-card:hover{background:#242923}.run-day{font:500 11px var(--mono);color:#ff8a61;letter-spacing:.1em;text-transform:uppercase}
+    .run-time{font:600 38px var(--display);letter-spacing:-.06em;margin:13px 0 6px}.run-name{font-size:15px;color:#d0d2ca}.run-distance{font:11px var(--mono);color:#a9aea4;text-transform:uppercase;letter-spacing:.07em}
+    .meeting{display:flex;justify-content:space-between;gap:25px;align-items:center;margin-top:18px;padding:24px;background:#262b25}
+    .meeting strong{font:600 18px var(--display)}.meeting p{font-size:13px;color:#b7bbb2;margin:6px 0 0}.meeting a{font-size:12px;color:#ff8a61;font-weight:700;white-space:nowrap}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+    .about-copy{font-size:16px;line-height:1.8;color:#555a52}.about-copy p{margin:0 0 18px}
+    .note{border-left:3px solid var(--orange);padding:18px 22px;background:#ebe9e1;font-size:14px;line-height:1.7;margin-top:26px}
+    .pace-list{border-top:1px solid var(--line)}.pace-row{display:grid;grid-template-columns:90px 1fr 130px;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+    .pace-row .pace-num{font:500 12px var(--mono);color:var(--orange)}.pace-row strong{font:600 16px var(--display)}.pace-row p{margin:5px 0 0;font-size:13px;color:var(--muted);line-height:1.5}.pace-row .pace-dist{text-align:right;font:11px var(--mono);color:var(--muted)}
+    .social{background:var(--green);padding:76px 0}.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+    .social-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}.social-link{padding:20px;background:var(--paper);display:flex;align-items:center;justify-content:space-between;font:600 15px var(--display);transition:transform .2s}.social-link:hover{transform:translateY(-3px)}.social-link span{font:11px var(--mono);color:var(--orange)}
+    footer{padding:28px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+    @media(max-width:760px){.wrap{width:min(100% - 32px,560px)}nav{gap:14px}nav a:not(.nav-cta){display:none}.hero{padding:60px 0 50px;grid-template-columns:1fr;gap:35px}.hero-art{min-height:280px}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:18px 10px 18px 0}.stat:not(:first-child){padding-left:12px}.stat strong{font-size:22px}.stat span{font-size:9px}.section-head{display:block}.section-intro{margin-top:18px}.run-grid{grid-template-columns:1fr}.run-card{min-height:185px}.meeting{align-items:flex-start;flex-direction:column}.about-grid,.social-grid{grid-template-columns:1fr;gap:30px}.pace-row{grid-template-columns:65px 1fr}.pace-row .pace-dist{grid-column:2;text-align:left}section{padding:68px 0}.schedule{padding:68px 0}footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top"><span class="mark">↗</span><span>TORONTO<br>RUNNING CLUB</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#schedule">When & where</a><a href="#about">About</a><a href="#pace">Pace groups</a>
+      <a class="nav-cta" href="#socials">Find your people ↗</a>
+    </nav>
+  </header>
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Midtown Toronto · Est. 1995</div>
+        <h1>Good runs.<br>Good people.<br><span>Toronto.</span></h1>
+        <p class="hero-copy">A friendly running club for people who love getting out, finding their rhythm, and sharing a few kilometres with good company. All paces welcome.</p>
+        <div class="actions"><a class="button" href="#schedule">Come for a run <span>↗</span></a><a class="button secondary" href="#about">Get to know us</a></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract running route illustration">
+        <svg class="route" viewBox="0 0 500 430" fill="none" aria-hidden="true">
+          <path d="M-20 310 C65 270 65 130 170 160 S260 330 340 260 385 85 520 90" stroke="#f05a28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 13"/>
+          <path d="M-20 345 C90 300 95 180 185 205 S275 355 355 285 405 115 520 120" stroke="#8da18a" stroke-width="1.5"/>
+          <circle cx="170" cy="160" r="8" fill="#f05a28"/><circle cx="340" cy="260" r="8" fill="#f05a28"/>
+          <circle cx="170" cy="160" r="18" stroke="#f05a28" stroke-opacity=".35"/><circle cx="340" cy="260" r="18" stroke="#f05a28" stroke-opacity=".35"/>
+        </svg>
+        <div class="art-label">Find your pace. Find your people.</div>
+      </div>
+    </div>
+    <div class="wrap stats">
+      <div class="stat"><strong>Since ’95</strong><span>Running together</span></div>
+      <div class="stat"><strong>3× weekly</strong><span>Regular group runs</span></div>
+      <div class="stat"><strong>All paces</strong><span>One welcoming club</span></div>
+    </div>
+
+    <section class="schedule" id="schedule">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Make it a date</div><h2>Meet us out there.</h2></div><p class="section-intro">Three regular meetups every week, with different distances and pace groups. Show up a few minutes early so we can get everyone sorted.</p></div>
+        <div class="run-grid">
+          <article class="run-card"><div><div class="run-day">Monday · Weekly</div><div class="run-time">6:00 PM</div><div class="run-name">The Monday 5K</div></div><div class="run-distance">Relaxed fun run · approx. 5 km</div></article>
+          <article class="run-card"><div><div class="run-day">Wednesday · Weekly</div><div class="run-time">6:30 PM</div><div class="run-name">Midweek miles</div></div><div class="run-distance">Social run · multiple distances</div></article>
+          <article class="run-card"><div><div class="run-day">Saturday · Weekly</div><div class="run-time">9:00 AM</div><div class="run-name">Saturday run</div></div><div class="run-distance">Social run · multiple distances</div></article>
+        </div>
+        <div class="meeting"><div><strong>Our meeting spot</strong><p>Inside the front doors of North Toronto Memorial Community Centre<br>200 Eglinton Ave W, Toronto, ON · Meet 5–10 minutes before start</p></div><a href="https://www.google.com/maps/search/?api=1&query=North+Toronto+Memorial+Community+Centre+200+Eglinton+Ave+W+Toronto" target="_blank" rel="noopener">GET DIRECTIONS ↗</a></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div><div class="kicker">A little about us</div><h2>Running is better<br>together.</h2></div>
+        <div class="about-copy">
+          <p>Toronto Running Club is a social running community based in midtown Toronto. Since 1995, we’ve brought people together to enjoy the city on foot, stay active, and make running part of everyday life.</p>
+          <p>We’re here for the shared miles as much as the finish line: familiar faces, new friends, good conversations, and a reason to get out the door. Whether you’re building a routine or have years of running behind you, there’s a place for you here.</p>
+          <div class="note"><strong>New around here?</strong><br>You don’t need to be a member to try a group run. Come along, introduce yourself, and see how it feels.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pace" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Run your own run</div><h2>Find your pace.</h2></div><p class="section-intro">We group up by pace and distance, so you can settle into a comfortable rhythm. These are typical ranges, not a test or a target.</p></div>
+        <div class="pace-list">
+          <div class="pace-row"><div class="pace-num">01 / EASY</div><div><strong>Relaxed & conversational</strong><p>A comfortable pace with room to chat and enjoy the route.</p></div><div class="pace-dist">~6:00–6:45 /km</div></div>
+          <div class="pace-row"><div class="pace-num">02 / STEADY</div><div><strong>Comfortably steady</strong><p>A consistent social pace for runners who like to keep moving.</p></div><div class="pace-dist">~5:45–6:15 /km</div></div>
+          <div class="pace-row"><div class="pace-num">03 / BRISK</div><div><strong>Quicker rhythm</strong><p>A faster group for runners looking for a little more pace.</p></div><div class="pace-dist">Ask on the day</div></div>
+        </div>
+        <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:18px">Pace and distance groups vary by day and attendance. Wednesday and Saturday routes typically offer 7–8 km, 10–11 km and 13–14 km options; Monday is a relaxed 5 km.</p>
+      </div>
+    </section>
+
+    <section class="social" id="socials">
+      <div class="wrap social-grid">
+        <div><div class="kicker">Stay in the loop</div><h2>See you<br>on the feed.</h2><p class="hero-copy" style="font-size:15px;margin-top:20px">Follow along for club updates, group photos, upcoming runs and the miles we’re putting in together.</p></div>
+        <div class="social-links">
+          <a class="social-link" href="https://www.strava.com/clubs/TRC_running" target="_blank" rel="noopener">Strava <span>JOIN CLUB ↗</span></a>
+          <a class="social-link" href="https://www.facebook.com/torontorunningclub" target="_blank" rel="noopener">Facebook <span>FOLLOW ↗</span></a>
+          <!-- TODO: Replace with the club's confirmed Instagram profile URL. -->
+          <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram <span>ADD PROFILE ↗</span></a>
+          <a class="social-link" href="mailto:info@torontorunningclub.com">Email us <span>SAY HELLO ↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© Toronto Running Club</span><span>Midtown Toronto · Running together since 1995</span><a href="#top">BACK TO TOP ↑</a></footer>
+</body>
+</html>
